@@ -1,0 +1,37 @@
+body{
+    background-color: #f1f1e6;
+    font-family: "Andale Mono", Menlo, Consolas, "Courier New", monospace;
+    color: #373f51;
+}
+
+#page_background {
+    border-radius: 25px;
+    background-color:#acac9a;
+}
+
+#title_content{
+    padding: 36px 12px;
+    text-align: center;
+}
+.button_dark{
+    color: #acac9a;
+    background-color: #373F51;
+    box-shadow: 2px 2px 2px #1B1B1E;
+    border-radius: 15px;
+    cursor: pointer;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+.button_light{
+    color: #373F51;
+    outline: 2px solid #373F51;
+    box-shadow: 2px 2px 2px #1B1B1E;
+    border-radius: 15px;
+    cursor: pointer;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
