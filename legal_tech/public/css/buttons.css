@@ -69,8 +69,8 @@
 }
 
 
-/*Opnieuw beginnen*/
-
+/*Opnieuw beginnen of terug gaan*/
+#back_button,
 #restart_button {
     display: inline-block;
     margin-top: .5rem;
@@ -79,6 +79,9 @@
     text-decoration: underline;
     text-underline-offset: 4px;
     cursor: pointer;
+}
+#back_button {
+    margin-right: 1.75rem;
 }
 
 #restart_button:hover {

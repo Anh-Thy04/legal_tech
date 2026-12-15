@@ -190,6 +190,7 @@
         nee:      '.button_light',
         uitkomst: '#result_content',
         pad:      '#answer_path',
+        terug:    '#back_button',
         opnieuw:  '#restart_button'
     };
 
@@ -213,9 +214,96 @@
             throw new Error('JuridischeTool: element "' + this.sel.vraag + '" niet gevonden.');
         }
 
+        // Oudere browsers zonder History API blijven werken; daar valt de
+        // terugknop terug op een interne stap terug zonder URL-wijziging.
+        this.historyOk = !!(global.history && typeof global.history.pushState === 'function');
+
         this.bindKnoppen();
-        this.herstart();
+        this.luisterNaarGeschiedenis();
+
+        // De beginstand komt uit de URL, zodat een gedeelde of herladen link
+        // meteen op de juiste vraag staat.
+        this.volgCode(this.codeUitUrl());
+        this.bewaar(codeVanPad(this.pad), true);
+        this.teken();
     }
+
+    /* ------------------------------------------------------------------ *
+     * Navigatie: de antwoorden staan in de URL als ?a=jjnnj               *
+     *
+     * Eén letter per beantwoorde vraag, j voor ja en n voor nee. Daarmee
+     * is elke stap een eigen vermelding in de geschiedenis van de browser,
+     * werkt de terugknop van de browser vanzelf, en kan iemand zijn
+     * uitkomst delen of de pagina herladen zonder opnieuw te beginnen.
+     * ------------------------------------------------------------------ */
+
+    function codeVanPad(pad) {
+        return pad.map(function (stap) {
+            return stap.keuze === 'ja' ? 'j' : 'n';
+        }).join('');
+    }
+
+    /* Loopt de boom vanaf het begin na aan de hand van de code, en zet
+       huidig en pad op het resultaat. Een onzinnige code stopt waar hij
+       niet meer klopt, zodat een geknutselde URL nooit crasht. */
+    Tool.prototype.volgCode = function (code) {
+        var huidig = this.start;
+        var pad = [];
+
+        for (var i = 0; i < code.length; i++) {
+            var knoop = this.boom[huidig];
+            if (!knoop || knoop.type === 'uitkomst') break;
+
+            var keuze = code.charAt(i) === 'j' ? 'ja'
+                : code.charAt(i) === 'n' ? 'nee'
+                    : null;
+            if (!keuze) break;
+
+            pad.push({ id: huidig, vraag: knoop.tekst, keuze: keuze });
+            huidig = keuze === 'ja' ? knoop.ja : knoop.nee;
+        }
+
+        this.huidig = huidig;
+        this.pad = pad;
+    };
+
+    Tool.prototype.codeUitUrl = function () {
+        var match = /[?&]a=([jn]*)/.exec(global.location ? global.location.search : '');
+        return match ? match[1] : '';
+    };
+
+    Tool.prototype.bewaar = function (code, vervang) {
+        if (!this.historyOk) return;
+        var url = code ? '?a=' + code : global.location.pathname;
+        try {
+            global.history[vervang ? 'replaceState' : 'pushState']({ jt: code }, '', url);
+        } catch (e) {
+            // Bijvoorbeeld bij het openen van een bestand via file://
+            this.historyOk = false;
+        }
+    };
+
+    Tool.prototype.luisterNaarGeschiedenis = function () {
+        if (!this.historyOk) return;
+        var self = this;
+        global.addEventListener('popstate', function (e) {
+            var code = (e.state && typeof e.state.jt === 'string') ? e.state.jt : self.codeUitUrl();
+            self.volgCode(code);
+            self.teken();
+        });
+    };
+
+    Tool.prototype.terug = function () {
+        // De browserknop en deze knop horen hetzelfde te doen, dus laten we
+        // de geschiedenis het werk doen in plaats van een eigen stapel.
+        if (this.historyOk) {
+            global.history.back();
+            return;
+        }
+        if (!this.pad.length) return;
+        this.huidig = this.pad.pop().id;
+        this.teken();
+    };
 
     Tool.prototype.bindKnoppen = function () {
         var self = this;
@@ -238,15 +326,20 @@
             });
         });
 
-        if (this.el.opnieuw) {
-            if (!this.el.opnieuw.hasAttribute('role')) this.el.opnieuw.setAttribute('role', 'button');
-            if (!this.el.opnieuw.hasAttribute('tabindex')) this.el.opnieuw.setAttribute('tabindex', '0');
-            this.el.opnieuw.addEventListener('click', function () { self.herstart(); });
-            this.el.opnieuw.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); self.herstart(); }
-            });
-        }
+        bindActie(this.el.terug,   function () { self.terug(); });
+        bindActie(this.el.opnieuw, function () { self.herstart(); });
     };
+
+    /* Maakt van een <div> een bedienbare knop, zonder de CSS te raken. */
+    function bindActie(el, doen) {
+        if (!el) return;
+        if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        el.addEventListener('click', doen);
+        el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doen(); }
+        });
+    }
 
     /* Toont of verbergt een element via het hidden-attribuut. Hiervoor moet in
        app.css de regel [hidden] { display: none !important; } staan, anders wint
@@ -258,6 +351,7 @@
     Tool.prototype.herstart = function () {
         this.huidig = this.start;
         this.pad = [];
+        this.bewaar('', false);
         this.teken();
     };
 
@@ -266,6 +360,7 @@
         if (!knoop || knoop.type === 'uitkomst') return;
         this.pad.push({ id: this.huidig, vraag: knoop.tekst, keuze: keuze });
         this.huidig = keuze === 'ja' ? knoop.ja : knoop.nee;
+        this.bewaar(codeVanPad(this.pad), false);
         this.teken();
     };
 
@@ -283,6 +378,7 @@
         }
 
         toon(this.el.acties, !isUitkomst);
+        toon(this.el.terug, this.pad.length > 0);
         toon(this.el.opnieuw, this.pad.length > 0);
 
         if (this.el.uitkomst) {

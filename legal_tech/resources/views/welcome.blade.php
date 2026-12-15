@@ -31,6 +31,7 @@
 </div>
 
 <ol id="answer_path" hidden></ol>
+<div id="back_button" hidden>Vorige vraag</div>
 <div id="restart_button" hidden>Opnieuw beginnen</div>
 
 <p id="disclaimer">
