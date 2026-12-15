@@ -1,0 +1,87 @@
+
+/*Knoppen */
+
+#choice_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 2rem;
+}
+
+#choice_actions > .button_dark,
+#choice_actions > .button_light {
+    flex: 1 1 0;
+    min-width: 6rem;
+}
+
+.button_dark,
+.button_light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: .75rem 1.5rem;
+
+    border-radius: var(--radius);
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+
+.button_dark {
+    color: var(--salie);
+    background-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.button_light {
+    color: var(--ink);
+    background-color: var(--papier);
+    box-shadow: 3px 3px 0 var(--ink);
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+.button_dark:hover,
+.button_light:hover {
+    transform: translate(-1px, -1px);
+}
+
+.button_dark:hover  { box-shadow: 4px 4px 0 var(--shadow); }
+.button_light:hover { box-shadow: 4px 4px 0 var(--ink); }
+
+.button_dark:active,
+.button_light:active {
+    transform: translate(2px, 2px);
+}
+
+.button_dark:active  { box-shadow: 1px 1px 0 var(--shadow); }
+.button_light:active { box-shadow: 1px 1px 0 var(--ink); }
+
+.button_dark:focus-visible,
+.button_light:focus-visible,
+#restart_button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+
+/*Opnieuw beginnen*/
+
+#restart_button {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .5rem 0;
+    font-size: .85rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+#restart_button:hover {
+    opacity: .7;
+}
+

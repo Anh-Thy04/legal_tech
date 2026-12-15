@@ -1,0 +1,57 @@
+:root {
+    --papier: #f1f1e6;
+    --salie:  #acac9a;
+    --ink:   #373f51;
+    --shadow:#1B1B1E;
+    --line: rgb(55 63 81 / .25);
+
+    --spacing:   1rem;
+    --radius:   15px;
+    --radius-l: 25px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0 auto;
+    padding: var(--spacing);
+    max-width: 54rem;
+
+    background-color: var(--papier);
+    font-family: "Andale Mono", Menlo, Consolas, "Courier New", monospace;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+#page_background {
+    border-bottom: 1px solid var(--line);
+    font-size: .75rem;
+}
+
+#title_content {
+    padding: 1rem 1.15rem;
+    text-align: left;
+}
+
+#title_content h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1.5;
+}
+

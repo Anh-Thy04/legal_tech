@@ -1,108 +1,123 @@
-body{
-    background-color: #f1f1e6;
-    font-family: "Andale Mono", Menlo, Consolas, "Courier New", monospace;
-    color: #373f51;
+
+/*De huidige vraag*/
+
+#choice_content {
+    margin-top: 2.5rem;
 }
 
-#page_background {
-    border-radius: 25px;
-    background-color:#acac9a;
+#choice_content h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.35rem;
+    font-weight: bold;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    text-wrap: balance;
 }
-
-#title_content{
-    padding: 36px 12px;
-    text-align: center;
-}
-.button_dark,
-.jt__knop--ja {
-    color: #acac9a;
-    background-color: #373F51;
-    box-shadow: 2px 2px 2px #1B1B1E;
-    border-radius: 15px;
-    cursor: pointer;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-}
-.button_light,
-.jt__knop--nee{
-    color: #373F51;
-    outline: 2px solid #373F51;
-    box-shadow: 2px 2px 2px #1B1B1E;
-    border-radius: 15px;
-    cursor: pointer;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-}
-
-[hidden] {
-    display: none !important;
-}
-
 
 #choice_hint {
-    opacity: .75;
-    font-size: .95rem;
     margin: 0;
+    max-width: 38ch;
+    font-size: .85rem;
+    line-height: 1.55;
+    opacity: .7;
 }
 
-#choice_actions {
-    display: flex;
-    gap: 1rem;
-}
-
-
-.button_dark:focus-visible,
-.button_light:focus-visible,
-#restart_button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
+/* De uitkomst */
 
 #result_content {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background-color: var(--salie);
 }
 
 .result_text {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem;
+    max-width: 48ch;
 }
-
 
 .result_article {
     display: inline-block;
-    font-size: .85rem;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    background-color: var(--papier);
+    font-size: .8rem;
     font-weight: bold;
-    background-color: #f1f1e6;
-    border-radius: 15px;
-    padding: .15rem .6rem;
 }
 
+/*De ingevulde formulier */
 
 #answer_path {
+    counter-reset: stap;
     list-style: none;
-    padding: 1rem 0 0;
-    margin: 2rem 0 0;
-    border-top: 2px solid #acac9a;
-    font-size: .85rem;
-    opacity: .75;
+    margin: 3rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--salie);
+    font-size: .8rem;
+    line-height: 1.5;
 }
 
 #answer_path li {
-    margin: .25rem 0;
+    position: relative;
+    margin: 0 0 .65rem;
+    padding-left: 2.25rem;
+    counter-increment: stap;
+    opacity: .65;
 }
 
-#restart_button {
-    display: inline-block;
-    margin-top: 1rem;
-    text-decoration: underline;
-    cursor: pointer;
+#answer_path li::before {
+    content: counter(stap, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: .75rem;
+    opacity: .7;
 }
+
+#answer_path b {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
 
 #disclaimer {
-    margin-top: 2rem;
-    font-size: .8rem;
-    opacity: .6;
+    margin: 3rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+
+@media (min-width: 64em) {
+
+    body {
+        padding: 4rem 2rem;
+
+        #title_content h1{
+            font-size: 2rem;
+        }
+    }
+
+    #choice_content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Minder beweging*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .button_dark,
+    .button_light {
+        transition: none;
+    }
+
+    .button_dark:hover,
+    .button_light:hover,
+    .button_dark:active,
+    .button_light:active {
+        transform: none;
+    }
 }
