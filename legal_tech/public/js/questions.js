@@ -141,7 +141,7 @@ const QUESTIONS = {
         type: 'outcome',
         title: 'Geen auteursrecht op dit onderdeel',
         text: 'Niemand kan zich hierop beroepen. Let wel op afspraken over geheimhouding of exclusiviteit.',
-        article: 'art. 1 jo. art. 10 Aw',
+        article: 'art. 10 Aw',
     },
 
     o_third_party_forbidden: {
@@ -176,7 +176,7 @@ const QUESTIONS = {
         type: 'outcome',
         title: 'De opdrachtgever is rechthebbende',
         text: 'Het recht is overgedragen, de afstand is geregeld en de broncode is er. Aanpassen en doorontwikkelen door een andere partij mag.',
-        article: 'art. 3:84 BW jo. art. 2 lid 3 Aw',
+        article: 'art. 2 lid 3 Aw',
     },
 
     o_owner_limited: {
@@ -197,7 +197,7 @@ const QUESTIONS = {
         type: 'outcome',
         title: 'De opdrachtnemer is rechthebbende, er moet nog iets worden geregeld',
         text: 'De overeenkomst staat aanpassen toe, maar leg de afstand van verzet tegen wijziging vast of spreek de oplevering van de broncode af.',
-        article: 'art. 2 lid 2 jo. art. 25 lid 3 Aw',
+        article: 'art. 25 lid 3 Aw',
     },
 
     o_developer_software: {
@@ -211,6 +211,6 @@ const QUESTIONS = {
         type: 'outcome',
         title: 'De opdrachtnemer is rechthebbende',
         text: 'Er geldt geen wettelijke ondergrens. Vraag toestemming, of kom alsnog een ruimere licentie of een overdracht overeen.',
-        article: 'art. 2 lid 2 jo. art. 13 Aw',
+        article: 'art. 13 Aw',
     },
 };

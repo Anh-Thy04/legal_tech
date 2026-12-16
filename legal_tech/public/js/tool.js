@@ -13,14 +13,33 @@
         restart:  $('#restart_button'),
     };
 
-    let current = START;  // id of the question or outcome being shown
+    /* Which node the tree starts at, per component chosen on index.php. */
+    const COMPONENTS = {
+        code:    'q_work',
+        ontwerp: 'q_work',
+        content: 'q_work',
+        derden:  'q_license_modify',  // skips q_third_party
+    };
+
+    const component = (/[?&]c=([a-z]+)/.exec(location.search) || [, ''])[1];
+    const start = COMPONENTS[component] || START;
+
+    /* Builds the URL without losing the chosen component. */
+    const url = (answers) => {
+        const parts = [];
+        if (COMPONENTS[component]) parts.push('c=' + component);
+        if (answers) parts.push('a=' + answers);
+        return parts.length ? '?' + parts.join('&') : location.pathname;
+    };
+
+    let current = start;  // id of the question or outcome being shown
     let path = [];        // answered questions: [{ id, choice }]
 
     const code = () => path.map((step) => (step.choice === 'yes' ? 'y' : 'n')).join('');
 
     /* Walks the tree from the start using a code such as "yyn". */
     function follow(answers) {
-        current = START;
+        current = start;
         path = [];
         for (const letter of answers) {
             const node = QUESTIONS[current];
@@ -50,11 +69,14 @@
             text.className = 'result_text';
             text.textContent = node.text;
 
-            const article = document.createElement('span');
-            article.className = 'result_article';
-            article.textContent = node.article || '';
+            el.outcome.append(text);
 
-            el.outcome.append(text, article);
+            if (node.article) {
+                const article = document.createElement('span');
+                article.className = 'result_article';
+                article.textContent = node.article;
+                el.outcome.append(article);
+            }
         }
 
         el.path.hidden = path.length === 0;
@@ -72,12 +94,12 @@
         if (node.type === 'outcome') return;
         path.push({ id: current, choice });
         current = node[choice];
-        history.pushState(null, '', '?a=' + code());
+        history.pushState(null, '', url(code()));
         draw();
     }
 
     function restart() {
-        history.pushState(null, '', location.pathname);
+        history.pushState(null, '', url(''));
         follow('');
         draw();
     }
@@ -98,7 +120,7 @@
     makeButton(el.yes, () => answer('yes'));
     makeButton(el.no, () => answer('no'));
     makeButton(el.back, () => history.back());
-    makeButton(el.restart, restart);
+    makeButton(el.restart, () => { location.href = 'index.php'; });
 
     const fromUrl = () => (/[?&]a=([yn]*)/.exec(location.search) || [, ''])[1];
 
