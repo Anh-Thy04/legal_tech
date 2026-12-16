@@ -1,9 +1,3 @@
-## Requirements:
-- PHP Storm of een andere IDE die PHP ondersteunt
-- PHP 8.0 of hoger
-- Composer
-
-
 ## Instructies:
 ### 1. Clone deze repository:
 ```bash
@@ -12,6 +6,10 @@ git clone https://github.com/Anh-Thy04/legal_tech.git
 ### 2. Start de server:
 ```bash 
 php -S localhost:8000 -t public
+```
+of 
+```bash 
+python3 -m http.server 8000 
 ```
 ### 3. Toegang tot de applicatie:
 Open je webbrowser en ga naar `http://localhost:8000` om de applicatie te gebruiken.

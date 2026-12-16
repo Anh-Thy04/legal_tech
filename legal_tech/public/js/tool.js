@@ -13,7 +13,7 @@
         restart:  $('#restart_button'),
     };
 
-    /* Which node the tree starts at, per component chosen on index.php. */
+    /* Which node the tree starts at, per component chosen on index.html. */
     const COMPONENTS = {
         code:    'q_work',
         ontwerp: 'q_work',
@@ -120,7 +120,7 @@
     makeButton(el.yes, () => answer('yes'));
     makeButton(el.no, () => answer('no'));
     makeButton(el.back, () => history.back());
-    makeButton(el.restart, () => { location.href = 'index.php'; });
+    makeButton(el.restart, () => { location.href = 'index.html'; });
 
     const fromUrl = () => (/[?&]a=([yn]*)/.exec(location.search) || [, ''])[1];
 
