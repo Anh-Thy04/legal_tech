@@ -1,20 +1,45 @@
-<?php
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/base.css" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
+    <link href="css/buttons.css" rel="stylesheet">
+    <title>E-formulier</title>
+</head>
+<body>
+<div id="page_background">
+    <div id="title_content">
+        <h1>
+            Mag de opdrachtgever dit onderdeel laten aanpassen en
+            doorontwikkelen door een andere partij, en wat moet hij
+            daarvoor regelen?
+        </h1>
+    </div>
+</div>
 
-use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
+<div id="choice_content" aria-live="polite">
+    <h2>&nbsp;</h2>
+    <p id="choice_hint" hidden></p>
+    <div id="result_content" hidden></div>
+</div>
 
-define('LARAVEL_START', microtime(true));
+<div id="choice_actions">
+    <div class="button_dark">Ja</div>
+    <div class="button_light">Nee</div>
+</div>
 
-// Determine if the application is in maintenance mode...
-if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
-    require $maintenance;
-}
+<ol id="answer_path" hidden></ol>
+<div id="back_button" hidden>Vorige vraag</div>
+<div id="restart_button" hidden>Opnieuw beginnen</div>
 
-// Register the Composer autoloader...
-require __DIR__.'/../vendor/autoload.php';
+<p id="disclaimer">
+    Deze uitkomst is een eerste indicatie op basis van je antwoorden en geen juridisch advies.
+</p>
 
-// Bootstrap Laravel and handle the request...
-/** @var Application $app */
-$app = require_once __DIR__.'/../bootstrap/app.php';
-
-$app->handleRequest(Request::capture());
+<script src="js/questions.js"></script>
+<script src="js/tool.js"></script>
+<script>
+    tool.init();
+</script>
